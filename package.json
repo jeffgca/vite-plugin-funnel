@@ -1,0 +1,14 @@
+{
+  "name": "vite-plugin-funnel",
+  "version": "0.1.0",
+  "description": "Expose your Vite dev server publicly via Tailscale Funnel",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": { "build": "tsc" },
+  "keywords": ["vite-plugin", "tailscale", "funnel"],
+  "license": "MIT",
+  "peerDependencies": { "vite": ">=5" },
+  "devDependencies": { "@types/node": "*", "typescript": "*", "vite": "*" }
+}
