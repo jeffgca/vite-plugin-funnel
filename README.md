@@ -34,3 +34,7 @@ Options:
 * `onReady(url)`: a callback function called when the external url is known.
 
 The plugin automagically adds your node's DNS name to `server.allowedHosts` and turns the funnel off on exit.
+
+## TODOs
+
+* [ ] handle initial login loop from stdout.

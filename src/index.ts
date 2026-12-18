@@ -58,15 +58,27 @@ export default function funnel(options: FunnelOptions = {}): Plugin {
         const https = !!server.config.server.https
         const target = `${https ? 'https+insecure' : 'http'}://127.0.0.1:${addr.port}`
         try {
-          await ts('funnel', '--bg', `--https=${httpsPort}`, target)
+          const { stdout } = await ts('funnel', '--bg', `--https=${httpsPort}`, target)
+          if (!stdout.startsWith('Available on the internet:')) {
+            throw new Error(stdout.trim() || 'Unexpected output from tailscale funnel')
+          }
           active = true
           const host = await hostname()
           const url = `https://${host}${httpsPort === 443 ? '' : `:${httpsPort}`}`
           server.config.logger.info(`  ➜  Funnel: ${url}`)
           onReady?.(url)
         } catch (e) {
-          const err = e as { stderr?: string; message: string }
-          server.config.logger.error(`[funnel] failed to start: ${err.stderr || err.message}`)
+          const err = e as { stderr?: string; stdout?: string; message: string }
+          const authOutput = [err.stdout, err.stderr].find(output =>
+            output?.trimStart().startsWith('To authenticate, visit'),
+          )
+          const detail = authOutput
+            ? `Tailscale authentication required. Complete the login flow and restart Vite:\n${authOutput.trim()}`
+            : err.stderr || err.stdout || err.message
+          server.config.logger.error(`[funnel] failed to start: ${detail}`)
+          process.exitCode = 1
+          await stop()
+          await server.close()
         }
       })
 
