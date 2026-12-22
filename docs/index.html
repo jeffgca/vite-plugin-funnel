@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Expose your Vite dev server to the internet with Tailscale Funnel.">
+    <meta name="theme-color" content="#11111a">
+    <title>vite-plugin-funnel | Your localhost, out in the world</title>
+    <link rel="icon" href="./funnel.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="vite-plugin-funnel home">
+        <img src="./funnel.svg" alt="" width="26" height="26">
+        <span>vite-plugin-funnel</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#getting-started">Guide</a>
+        <a href="#options">Options</a>
+        <a class="external" href="https://www.npmjs.com/package/vite-plugin-funnel">npm <span aria-hidden="true">↗</span></a>
+        <a class="github" href="https://github.com/jeffgca/vite-plugin-funnel" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.16A10.8 10.8 0 0 1 12 6.16c.96 0 1.92.13 2.82.38 2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.13 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="page">
+        <aside class="notice" aria-label="Alpha notice">
+          <span class="notice-badge">ALPHA</span>
+          <p>This plugin is early alpha software. Expect breaking changes and rough edges; use with care.</p>
+        </aside>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> A VITE PLUGIN FOR TAILSCALE FUNNEL</p>
+            <h1 id="hero-title"><span>vite-plugin-funnel</span><br>Your localhost,<br>out in the world.</h1>
+            <p class="hero-description">Expose your Vite dev server to the internet with Tailscale Funnel. Less setup, more building.</p>
+            <div class="actions">
+              <a class="button primary" href="#getting-started">Get started <span aria-hidden="true">→</span></a>
+              <a class="button secondary" href="https://github.com/jeffgca/vite-plugin-funnel">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="install-line"><span>$</span> npm install -D vite-plugin-funnel</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="art-glow"></div>
+            <div class="art-tile"><img src="./funnel.svg" alt=""></div>
+            <span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-dot dot-three"></span>
+            <div class="art-label"><span></span> localhost → internet</div>
+          </div>
+        </section>
+
+        <section class="features" aria-label="Features">
+          <article class="feature"><div class="feature-icon purple">↗</div><h2>A URL for your dev server</h2><p>Give webhooks, OAuth callbacks, and collaborators a way to reach your local app.</p></article>
+          <article class="feature"><div class="feature-icon blue">⌘</div><h2>Fits into your workflow</h2><p>Enable the plugin only when you need it using a dedicated Vite mode.</p></article>
+          <article class="feature"><div class="feature-icon yellow">✳</div><h2>Powered by Tailscale</h2><p>Use your node's Funnel configuration without setting up a separate tunneling service.</p></article>
+        </section>
+
+        <section class="guide section" id="getting-started">
+          <div class="section-heading">
+            <p class="eyebrow">GETTING STARTED</p>
+            <h2>From local to live.</h2>
+            <p>Get a public URL for your development server in a few steps.</p>
+          </div>
+          <div class="guide-layout">
+            <div class="steps">
+              <article class="step">
+                <span class="step-number">01</span>
+                <div><h3>Install the plugin</h3><p>Add it to your Vite project as a dev dependency.</p>
+                  <div class="code-block"><div class="code-label">TERMINAL</div><pre><code><span class="muted">$</span> npm install -D vite-plugin-funnel</code></pre></div>
+                </div>
+              </article>
+              <article class="step">
+                <span class="step-number">02</span>
+                <div><h3>Configure Vite</h3><p>Load the plugin in a dedicated <code>funnel</code> mode so your usual dev command stays local.</p>
+                  <div class="code-block"><div class="code-label">vite.config.ts</div><pre><code><span class="syntax-purple">import</span> { defineConfig } <span class="syntax-purple">from</span> <span class="syntax-green">'vite'</span>
+<span class="syntax-purple">import</span> funnel <span class="syntax-purple">from</span> <span class="syntax-green">'vite-plugin-funnel'</span>
+
+<span class="syntax-purple">export default</span> defineConfig(({ mode }) =&gt; ({
+  plugins: [mode === <span class="syntax-green">'funnel'</span> &amp;&amp; funnel()],
+}))</code></pre></div>
+                </div>
+              </article>
+              <article class="step">
+                <span class="step-number">03</span>
+                <div><h3>Start your funnel</h3><p>Run Vite in funnel mode. The public URL will appear in the terminal when it's ready.</p>
+                  <div class="code-block"><div class="code-label">TERMINAL</div><pre><code><span class="muted">$</span> npx vite --mode funnel</code></pre></div>
+                </div>
+              </article>
+            </div>
+            <aside class="guide-aside">
+              <div class="aside-card"><span class="aside-icon">✦</span><h3>Before you begin</h3><ul><li>Vite 5 or later</li><li>Tailscale CLI 1.52 or later</li><li>A logged-in Tailscale node</li><li>Funnel enabled in your tailnet policy</li></ul><a href="https://tailscale.com/docs/features/tailscale-funnel">Tailscale Funnel docs <span aria-hidden="true">↗</span></a></div>
+              <div class="aside-card warning"><h3>Public means public</h3><p>Funnel exposes your dev server to the internet. Only share content you're comfortable making publicly accessible.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section options" id="options">
+          <div class="section-heading"><p class="eyebrow">MAKE IT YOURS</p><h2>A little more control.</h2><p>Pass an options object to <code>funnel()</code> when you need it.</p></div>
+          <div class="option-grid">
+            <article class="option-card"><div><code>bin</code><span>string</span></div><p>Path to the Tailscale CLI. Defaults to <code>tailscale</code>.</p></article>
+            <article class="option-card"><div><code>onReady</code><span>(url: string) =&gt; void</span></div><p>Called with the public URL once the funnel is ready.</p></article>
+          </div>
+          <p class="cleanup">The plugin adds your node's DNS name to Vite's allowed hosts and turns the funnel off on exit.</p>
+        </section>
+      </div>
+    </main>
+    <footer><p>Built for Vite + Tailscale. Released under the MIT License.</p><p><a href="https://github.com/jeffgca/vite-plugin-funnel">GitHub</a><span>·</span><a href="https://www.npmjs.com/package/vite-plugin-funnel">npm</a></p></footer>
+  </body>
+</html>
