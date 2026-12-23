@@ -8,6 +8,10 @@
   "files": ["dist"],
   "scripts": { "build": "tsc" },
   "keywords": ["vite-plugin", "tailscale", "funnel"],
+  "compatiblePackages": {
+    "schemaVersion": 1,
+    "vite": { "type": "compatible", "versions": "^5.0.0 || ^6.0.0" }
+  },
   "license": "MIT",
   "peerDependencies": { "vite": ">=5" },
   "devDependencies": { "@types/node": "*", "typescript": "*", "vite": "*" }
